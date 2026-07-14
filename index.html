@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H Hair'Cut — Barbershop au Havre</title>
+<meta name="description" content="H Hair'Cut — barbershop au Havre (99 Rue Gustave Brindeau). Coupes, dégradés, barbes sculptées. Réservation en ligne en temps réel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HairSalon",
+  "name": "H Hair'Cut",
+  "image": "https://h-hair-cut.netlify.app/images/kid-cape.jpg",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "99 Rue Gustave Brindeau",
+    "addressLocality": "Le Havre",
+    "postalCode": "76600",
+    "addressCountry": "FR"
+  },
+  "telephone": "+33782465855",
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "3.9",
+    "reviewCount": "22"
+  },
+  "openingHoursSpecification": [
+    {"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"10:00","closes":"19:00"}
+  ]
+}
+</script>
+<style>
+  :root{
+    --ink:#0c0c0c;
+    --charcoal:#161616;
+    --paper:#f2f0ea;
+    --paper-2:#e8e4d9;
+    --gold:#c9a227;
+    --gold-light:#e6c458;
+    --red:#9c2b2b;
+    --line:#2a2a2a;
+    --line-light:#ddd7c6;
+    --sidebar-w:216px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Work Sans',sans-serif;
+    color:#141210;
+    background:var(--paper);
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:'Oswald',sans-serif;
+    text-transform:uppercase;
+    margin:0;
+    letter-spacing:0.01em;
+  }
+  a{color:inherit;}
+  .eyebrow{
+    font-size:12px;
+    letter-spacing:0.32em;
+    text-transform:uppercase;
+    color:var(--gold);
+    font-weight:600;
+  }
+  .container{max-width:1120px;margin:0 auto;padding:0 40px;}
+
+  /* grain texture overlay for dark sections */
+  .grain{position:relative;}
+  .grain::before{
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:0.05;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ---- SIDEBAR NAV (desktop) ---- */
+  .sidebar{
+    position:fixed;top:0;left:0;bottom:0;width:var(--sidebar-w);
+    background:var(--ink);color:#f2f0ea;
+    display:flex;flex-direction:column;align-items:center;
+    padding:28px 0 20px;z-index:100;
+    border-right:1px solid var(--line);
+  }
+  .sidebar .brand{display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:8px;}
+  .diamond{
+    width:56px;height:56px;background:linear-gradient(135deg,var(--gold-light),var(--gold) 60%,#8a6c14);
+    transform:rotate(45deg);display:flex;align-items:center;justify-content:center;
+    box-shadow:0 4px 14px rgba(0,0,0,0.4);
+  }
+  .diamond span{transform:rotate(-45deg);font-family:'Oswald',sans-serif;font-weight:700;font-size:26px;color:#141210;}
+  .brand .name{font-family:'Oswald',sans-serif;font-size:15px;letter-spacing:0.08em;text-align:center;line-height:1.2;}
+  .brand .est{font-size:10px;color:#8f8a78;letter-spacing:0.18em;}
+
+  .pole{
+    width:10px;height:34px;border-radius:6px;overflow:hidden;margin:16px 0;
+    background:repeating-linear-gradient(45deg,#c62828 0 8px,#f2f0ea 8px 16px,#1656b0 16px 24px);
+    background-size:100% 200%;
+    animation:poleSpin 1.4s linear infinite;
+  }
+  @keyframes poleSpin{ from{background-position:0 0;} to{background-position:0 34px;} }
+
+  nav.side-links{display:flex;flex-direction:column;gap:26px;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;margin-top:6px;}
+  nav.side-links a{text-decoration:none;opacity:0.65;transition:opacity .2s, color .2s;position:relative;padding-left:2px;}
+  nav.side-links a:hover{opacity:1;color:var(--gold-light);}
+
+  .side-status{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:20px;}
+  .status-pill{
+    display:flex;align-items:center;gap:8px;
+    border:1px solid #3a3a3a;border-radius:999px;
+    padding:8px 14px;font-size:11px;letter-spacing:0.04em;background:#161616;
+    text-decoration:none;cursor:pointer;transition:all .2s;white-space:nowrap;
+  }
+  .status-pill:hover{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,39,0.15);}
+  .dot{width:7px;height:7px;border-radius:50%;background:#b23b3b;flex:none;}
+  .dot.open{background:#4caf6d;animation:pulseDot 1.8s ease-in-out infinite;}
+  @keyframes pulseDot{
+    0%,100%{box-shadow:0 0 0 0 rgba(76,175,109,0.55);}
+    50%{box-shadow:0 0 0 6px rgba(76,175,109,0);}
+  }
+  .side-social{display:flex;gap:12px;}
+  .side-social a{
+    width:32px;height:32px;border:1px solid #3a3a3a;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;text-decoration:none;color:#e6e2d6;
+    transition:all .2s;
+  }
+  .side-social a:hover{border-color:var(--gold);color:var(--gold-light);}
+
+  /* mobile top bar + bottom tabs */
+  .mobile-topbar{display:none;}
+  .mobile-tabbar{display:none;}
+
+  /* ---- MAIN ---- */
+  main{margin-left:var(--sidebar-w);}
+
+  /* HERO */
+  .hero{
+    background:var(--ink);color:#f2f0ea;
+    display:grid;grid-template-columns:1.05fr 0.95fr;
+    min-height:88vh;overflow:hidden;position:relative;
+  }
+  .hero-left{
+    padding:100px 56px 60px 64px;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2;
+  }
+  .hero-left h1{
+    font-size:clamp(42px,5.4vw,72px);line-height:1.02;margin:20px 0 22px;color:#f7f5ee;
+  }
+  .hero-left h1 span{color:var(--gold-light);}
+  .hero-left p.lead{font-size:17px;max-width:440px;color:#c9c5b6;margin-bottom:30px;font-weight:300;line-height:1.6;}
+  .btn-row{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:32px;}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:15px 26px;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;
+    text-decoration:none;font-weight:600;transition:all .2s;border:1px solid transparent;
+  }
+  .btn-gold{background:var(--gold);color:#141210;}
+  .btn-gold:hover{background:var(--gold-light);}
+  .btn-line{border-color:rgba(242,240,234,0.4);color:#f2f0ea;}
+  .btn-line:hover{background:rgba(242,240,234,0.1);}
+  .rating-badge{display:inline-flex;align-items:center;gap:10px;font-size:13px;color:#c9c5b6;text-decoration:none;}
+  .rating-badge .stars{color:var(--gold-light);letter-spacing:2px;}
+  .rating-badge:hover{color:#f2f0ea;}
+
+  .hero-right{
+    position:relative;
+    background:#000;
+  }
+  .spot{
+    position:absolute;inset:0;pointer-events:none;z-index:3;
+    background:radial-gradient(circle 220px at var(--mx,50%) var(--my,50%), rgba(201,162,39,0.22), rgba(0,0,0,0) 70%);
+    transition:background .05s linear;
+  }
+  .hero-collage{
+    position:absolute;inset:0;display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:1fr 1fr;gap:2px;
+  }
+  .hero-collage img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(35%) contrast(1.08);}
+  .hero-collage .big{grid-row:1 / 3;}
+
+  /* TICKER */
+  .ticker-band{
+    background:var(--charcoal);border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    overflow:hidden;white-space:nowrap;padding:14px 0;
+  }
+  .ticker-track{display:inline-flex;gap:40px;animation:tickerScroll 26s linear infinite;}
+  .ticker-track span{
+    font-family:'Oswald',sans-serif;font-size:13px;letter-spacing:0.28em;text-transform:uppercase;color:var(--gold-light);
+  }
+  .ticker-track span em{color:#5a5648;font-style:normal;margin:0 4px;}
+  @keyframes tickerScroll{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+
+  /* SECTION generic */
+  section{padding:100px 0;}
+  .section-head{max-width:640px;margin:0 0 54px;}
+  .section-head h2{font-size:clamp(28px,3.6vw,44px);margin-top:12px;}
+  .section-head p{color:#4a463c;font-size:16px;margin-top:14px;font-weight:300;}
+
+  /* SAVOIR-FAIRE GALLERY */
+  section.savoir-faire{background:var(--paper);}
+  .sf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .sf-card{position:relative;overflow:hidden;aspect-ratio:1/1;background:#111;cursor:pointer;}
+  .sf-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease;}
+  .sf-card:hover img{transform:scale(1.08);}
+  .sf-reveal{
+    position:absolute;inset:0;background:rgba(10,10,10,0.86);color:#f2f0ea;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;
+    clip-path:polygon(0 100%,100% 100%,100% 100%,0 100%);
+    transition:clip-path .45s cubic-bezier(.7,0,.3,1);
+  }
+  .sf-card:hover .sf-reveal{clip-path:polygon(0 0,100% 0,100% 100%,0 100%);}
+  .sf-reveal .sf-name{font-family:'Oswald',sans-serif;font-size:19px;letter-spacing:0.03em;text-transform:uppercase;margin-bottom:8px;}
+  .sf-reveal .sf-price{font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold-light);}
+
+  /* PRESTATIONS - menu board */
+  section.prestations{background:var(--ink);color:#f2f0ea;}
+  section.prestations .section-head p{color:#a49f8e;}
+  .best-row{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-bottom:60px;}
+  .best-card{
+    border:1px solid var(--line);padding:34px 24px;text-align:center;background:var(--charcoal);
+    transition:border-color .2s;
+  }
+  .best-card:hover{border-color:var(--gold);}
+  .best-card .tag{font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold-light);margin-bottom:14px;}
+  .best-card .amount{font-family:'Oswald',sans-serif;font-size:44px;color:#f7f5ee;}
+  .best-card .amount sup{font-size:16px;vertical-align:super;margin-left:2px;color:var(--gold-light);}
+  .best-card .desc{margin-top:12px;font-size:12px;color:#8f8a78;letter-spacing:0.04em;}
+
+  .menu-board{
+    background:var(--charcoal);border:1px solid var(--line);padding:44px;
+    display:grid;grid-template-columns:repeat(3,1fr);gap:0 44px;
+  }
+  .menu-col h3{font-size:16px;letter-spacing:0.14em;color:var(--gold-light);margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid var(--line);}
+  .menu-row{
+    display:flex;justify-content:space-between;gap:10px;padding:11px 0;
+    border-bottom:1px dotted #333;font-size:14px;color:#d8d4c8;
+  }
+  .menu-row .price{
+    color:var(--gold-light);font-family:'Oswald',sans-serif;font-size:15px;letter-spacing:0.02em;white-space:nowrap;
+  }
+  .menu-note{
+    margin-top:34px;font-size:13px;color:#8f8a78;font-style:italic;max-width:560px;line-height:1.6;
+  }
+
+  /* RESERVATION */
+  section.reservation{background:var(--paper-2);}
+  .resa-grid{display:grid;grid-template-columns:0.85fr 1.15fr;gap:44px;align-items:start;}
+  .hours-card, .form-card{background:#fff;border:1px solid var(--line-light);padding:36px;}
+  .hours-card h3{font-size:20px;margin-bottom:22px;letter-spacing:0.06em;}
+  .hours-row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #e6e1d3;font-size:14px;}
+  .hours-row.today{color:var(--gold);font-weight:600;}
+  .hint-note{margin-top:18px;font-size:12px;color:#8a8570;font-style:italic;line-height:1.5;}
+  .form-card h3{font-size:20px;margin-bottom:6px;letter-spacing:0.06em;}
+  .form-card p.hint{color:#6a6558;font-size:14px;margin-bottom:24px;}
+  label.field-label{display:block;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#6a6558;margin-bottom:8px;}
+  input, select, textarea{
+    width:100%;background:var(--paper);border:1px solid var(--line-light);color:#141210;
+    padding:12px 14px;font-family:'Work Sans',sans-serif;font-size:15px;margin-bottom:18px;
+  }
+  input:focus, select:focus, textarea:focus{outline:1px solid var(--gold);}
+  #slotsWrap{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:20px;min-height:42px;}
+  .slot-btn{
+    border:1px solid var(--line-light);background:transparent;color:#141210;
+    padding:9px 13px;font-size:13px;cursor:pointer;transition:all .15s;font-family:'Work Sans',sans-serif;
+  }
+  .slot-btn:hover{border-color:var(--gold);}
+  .slot-btn.selected{background:var(--gold);border-color:var(--gold);color:#141210;font-weight:600;}
+  .slot-btn.taken{opacity:0.3;text-decoration:line-through;cursor:not-allowed;}
+  .slots-msg{color:#6a6558;font-size:13px;margin-bottom:14px;}
+  .btn-full{
+    width:100%;background:var(--ink);color:#f2f0ea;border:none;padding:15px;
+    font-size:13px;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;cursor:pointer;transition:background .2s;
+  }
+  .btn-full:hover{background:#000;}
+  .btn-full:disabled{opacity:0.5;cursor:not-allowed;}
+  .confirm-msg{margin-top:14px;font-size:13px;}
+  .confirm-msg.ok{color:#3f7a4e;}
+  .confirm-msg.err{color:#a3272c;}
+
+  /* AVIS */
+  section.avis{background:var(--paper);text-align:center;}
+  .avis-badge{
+    display:inline-flex;flex-direction:column;align-items:center;gap:8px;
+    border:1px solid var(--line-light);padding:40px 60px;text-decoration:none;color:inherit;transition:border-color .2s;
+  }
+  .avis-badge:hover{border-color:var(--gold);}
+  .avis-badge .num{font-family:'Oswald',sans-serif;font-size:56px;}
+  .avis-badge .stars{color:var(--gold);letter-spacing:3px;font-size:20px;}
+  .avis-badge .count{font-size:13px;color:#6a6558;letter-spacing:0.06em;}
+
+  /* ACCES */
+  section.acces{background:var(--ink);color:#f2f0ea;}
+  .acces-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;}
+  .acces-info h3{font-size:26px;margin-bottom:20px;letter-spacing:0.04em;}
+  .acces-info p{font-size:15px;color:#b5b1a3;margin-bottom:10px;line-height:1.7;}
+  .acces-map{background:#111;border:1px solid var(--line);height:100%;min-height:320px;overflow:hidden;}
+  .acces-map iframe{width:100%;height:100%;min-height:320px;border:0;filter:grayscale(60%) invert(92%) contrast(90%);}
+
+  /* FOOTER */
+  footer{background:var(--charcoal);color:#8f8a78;padding:50px 0 26px;text-align:center;border-top:1px solid var(--line);}
+  footer .fname{font-family:'Oswald',sans-serif;color:#f2f0ea;letter-spacing:0.1em;font-size:18px;margin-bottom:14px;}
+  footer p{font-size:13px;margin:5px 0;}
+  footer .legal-links{margin-top:16px;font-size:12px;}
+  footer .legal-links a{text-decoration:underline;color:#8f8a78;}
+
+  /* scroll reveal */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.visible{opacity:1;transform:translateY(0);}
+
+  /* COOKIE BANNER */
+  #cookieBanner{
+    position:fixed;left:20px;right:20px;bottom:20px;max-width:560px;margin:0 auto;
+    background:var(--ink);color:#f2f0ea;padding:22px 24px;border:1px solid var(--line);
+    box-shadow:0 10px 40px rgba(0,0,0,0.4);z-index:200;font-size:14px;line-height:1.6;
+  }
+  #cookieBanner p{margin:0 0 16px;}
+  #cookieBanner .actions{display:flex;gap:12px;}
+  #cookieBanner button{
+    flex:1;padding:11px;border:1px solid #3a3a3a;background:transparent;color:#f2f0ea;
+    font-family:'Work Sans',sans-serif;font-size:13px;cursor:pointer;
+  }
+  #cookieBanner button.accept{background:var(--gold);border-color:var(--gold);color:#141210;font-weight:600;}
+
+  @media (max-width:960px){
+    :root{--sidebar-w:0px;}
+    .sidebar{display:none;}
+    main{margin-left:0;}
+    .mobile-topbar{
+      display:flex;align-items:center;justify-content:space-between;
+      background:var(--ink);color:#f2f0ea;padding:16px 20px;position:sticky;top:0;z-index:90;
+      border-bottom:1px solid var(--line);
+    }
+    .mobile-topbar .brand-mini{display:flex;align-items:center;gap:10px;font-family:'Oswald',sans-serif;letter-spacing:0.06em;}
+    .mobile-topbar .diamond{width:30px;height:30px;}
+    .mobile-topbar .diamond span{font-size:14px;}
+    .mobile-tabbar{
+      display:flex;position:fixed;left:0;right:0;bottom:0;z-index:90;
+      background:var(--ink);border-top:1px solid var(--line);
+    }
+    .mobile-tabbar a{
+      flex:1;text-align:center;padding:12px 4px 10px;color:#c9c5b6;text-decoration:none;
+      font-size:10px;letter-spacing:0.06em;text-transform:uppercase;
+    }
+    .mobile-tabbar a.cta{color:var(--gold-light);font-weight:600;}
+    body{padding-bottom:64px;}
+    .hero{grid-template-columns:1fr;min-height:auto;}
+    .hero-right{height:320px;order:-1;}
+    .hero-left{padding:44px 26px 40px;}
+    .container{padding:0 22px;}
+    .sf-grid{grid-template-columns:repeat(2,1fr);}
+    .best-row{grid-template-columns:1fr;}
+    .menu-board{grid-template-columns:1fr;gap:28px;}
+    .resa-grid{grid-template-columns:1fr;}
+    .acces-grid{grid-template-columns:1fr;}
+    section{padding:64px 0;}
+  }
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+  <div class="brand">
+    <div class="diamond"><span>H</span></div>
+    <div class="name">Hair'Cut</div>
+    <div class="est">BARBERSHOP · EST. 1998</div>
+  </div>
+  <div class="pole"></div>
+  <nav class="side-links">
+    <a href="#savoir-faire">Le geste</a>
+    <a href="#prestations">Tarifs</a>
+    <a href="#reserver">Réserver</a>
+    <a href="#avis">Avis</a>
+    <a href="#acces">Accès</a>
+  </nav>
+  <div class="side-status">
+    <a href="#reserver" class="status-pill" title="Voir les horaires et réserver un créneau">
+      <span class="dot" id="statusDot"></span><span id="statusText">…</span>
+    </a>
+    <div class="side-social">
+      <a href="https://www.instagram.com/h_haircut/" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+      </a>
+      <a href="tel:0782465855" aria-label="Appeler">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="mobile-topbar">
+  <div class="brand-mini">
+    <div class="diamond"><span>H</span></div>
+    H Hair'Cut
+  </div>
+  <a href="#reserver" class="status-pill" title="Voir les horaires et réserver un créneau">
+    <span class="dot" id="statusDotM"></span><span id="statusTextM">…</span>
+  </a>
+</div>
+
+<main>
+
+<section class="hero grain">
+  <div class="hero-left">
+    <div class="eyebrow">LE HAVRE · BARBERSHOP</div>
+    <h1>La coupe nette,<br><span>le style affirmé.</span></h1>
+    <p class="lead">H Hair'Cut — dégradés précis, contours au cordeau, barbes sculptées. Un savoir-faire de barbier transmis depuis 1998, au cœur du Havre.</p>
+    <div class="btn-row">
+      <a href="#reserver" class="btn btn-gold">Réserver un créneau</a>
+      <a href="tel:0782465855" class="btn btn-line">Appeler · 07 82 46 58 55</a>
+    </div>
+    <a href="https://www.google.com/search?q=H+Hair%27Cut+Le+Havre+avis" target="_blank" rel="noopener" class="rating-badge">
+      <span class="stars">★★★★</span><span>3,9/5 · 22 avis Google</span>
+    </a>
+  </div>
+  <div class="hero-right" id="heroRight">
+    <div class="spot"></div>
+    <div class="hero-collage">
+      <img class="big" src="images/kid-cape.jpg" alt="Client au fauteuil chez H Hair'Cut">
+      <img src="images/bearded-man.jpg" alt="Taille de barbe chez H Hair'Cut">
+      <img src="images/braids.jpg" alt="Coiffure tresses chez H Hair'Cut">
+    </div>
+  </div>
+</section>
+
+<div class="ticker-band">
+  <div class="ticker-track">
+    <span>DÉGRADÉ <em>✂</em> CONTOURS <em>✂</em> COUPE ENFANT <em>✂</em> BARBE SCULPTÉE <em>✂</em> DÉCOLORATION <em>✂</em> MÈCHES <em>✂</em></span>
+    <span>DÉGRADÉ <em>✂</em> CONTOURS <em>✂</em> COUPE ENFANT <em>✂</em> BARBE SCULPTÉE <em>✂</em> DÉCOLORATION <em>✂</em> MÈCHES <em>✂</em></span>
+  </div>
+</div>
+
+<section class="savoir-faire" id="savoir-faire">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Le geste</div>
+      <h2>Le tarif de base ne dit pas tout</h2>
+      <p>Une coupe homme démarre à 15€ — mais chaque prestation reçoit le même soin : dégradés nets, contours précis, barbes sculptées, et un vrai savoir-faire transmis aux apprentis. Survolez une photo pour voir la prestation.</p>
+    </div>
+    <div class="sf-grid">
+      <div class="sf-card reveal">
+        <img src="images/kid-cape.jpg" alt="Coupe enfant chez H Hair'Cut">
+        <div class="sf-reveal"><span class="sf-name">Coupe enfant</span><span class="sf-price">10€ · 20 min</span></div>
+      </div>
+      <div class="sf-card reveal">
+        <img src="images/bearded-man.jpg" alt="Taille de barbe chez H Hair'Cut">
+        <div class="sf-reveal"><span class="sf-name">Coupe + barbe</span><span class="sf-price">20€ · 30 min</span></div>
+      </div>
+      <div class="sf-card reveal">
+        <img src="images/kid-ringlight.jpg" alt="Coupe enfant sous ring light">
+        <div class="sf-reveal"><span class="sf-name">Contours au cordeau</span><span class="sf-price">10€ · 10 min</span></div>
+      </div>
+      <div class="sf-card reveal">
+        <img src="images/braids.jpg" alt="Tresses et nattes chez H Hair'Cut">
+        <div class="sf-reveal"><span class="sf-name">Tresses &amp; nattes</span><span class="sf-price">sur devis</span></div>
+      </div>
+      <div class="sf-card reveal">
+        <img src="images/savoir-faire.jpg" alt="Un jeune barbier en formation chez H Hair'Cut">
+        <div class="sf-reveal"><span class="sf-name">On forme la relève</span><span class="sf-price">Le geste s'apprend ici</span></div>
+      </div>
+      <div class="sf-card reveal">
+        <img src="images/apprenti.jpg" alt="Un barbier au travail chez H Hair'Cut">
+        <div class="sf-reveal"><span class="sf-name">Dégradé homme</span><span class="sf-price">15€ · 20 min</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="prestations" id="prestations">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Tarifs</div>
+      <h2>La grille tarifaire</h2>
+      <p>Tarifs affichés en salon, mis à jour depuis le système de réservation officiel de H Hair'Cut.</p>
+    </div>
+
+    <div class="best-row reveal">
+      <div class="best-card">
+        <div class="tag">Coupe Homme</div>
+        <div class="amount">15<sup>€</sup></div>
+        <div class="desc">20 min · dégradé, coupe classique ou moderne</div>
+      </div>
+      <div class="best-card">
+        <div class="tag">Coupe + Barbe</div>
+        <div class="amount">20<sup>€</sup></div>
+        <div class="desc">30 min · le combo le plus demandé</div>
+      </div>
+      <div class="best-card">
+        <div class="tag">Contours</div>
+        <div class="amount">10<sup>€</sup></div>
+        <div class="desc">10 min · entretien express entre deux coupes</div>
+      </div>
+    </div>
+
+    <div class="menu-board reveal">
+      <div class="menu-col">
+        <h3>COIFFURE HOMME</h3>
+        <div class="menu-row"><span>Coupe Homme</span><span class="price">15€</span></div>
+        <div class="menu-row"><span>Coupe + Barbe</span><span class="price">20€</span></div>
+        <div class="menu-row"><span>Barbe</span><span class="price">10€</span></div>
+        <div class="menu-row"><span>Coupe + Mèches</span><span class="price">35€</span></div>
+      </div>
+      <div class="menu-col">
+        <h3>COIFFURE ENFANTS</h3>
+        <div class="menu-row"><span>Coupe Enfant (12 ans max)</span><span class="price">10€</span></div>
+        <div class="menu-row"><span>Mèches</span><span class="price">20€</span></div>
+        <div class="menu-row"><span>Coupe + Mèches</span><span class="price">30€</span></div>
+      </div>
+      <div class="menu-col">
+        <h3>AUTRES PRESTATIONS</h3>
+        <div class="menu-row"><span>Coupe + Décoloration</span><span class="price">40€</span></div>
+        <div class="menu-row"><span>Contours</span><span class="price">10€</span></div>
+        <div class="menu-row"><span>Décoloration</span><span class="price">25€</span></div>
+      </div>
+    </div>
+    <p class="menu-note">Tarifs affichés par le salon au moment de la création de ce site. Grille sujette à évolution — le détail exact est confirmé sur place ou lors de la réservation.</p>
+  </div>
+</section>
+
+<section class="reservation" id="reserver">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Réservation</div>
+      <h2>Choisissez votre créneau</h2>
+      <p>Sélectionnez une date pour voir les disponibilités réelles, en direct.</p>
+    </div>
+
+    <div class="resa-grid reveal">
+      <div class="hours-card">
+        <h3>Horaires d'ouverture</h3>
+        <div class="hours-row" data-day="1"><span>Lundi</span><span>10h–19h</span></div>
+        <div class="hours-row" data-day="2"><span>Mardi</span><span>10h–19h</span></div>
+        <div class="hours-row" data-day="3"><span>Mercredi</span><span>10h–19h</span></div>
+        <div class="hours-row" data-day="4"><span>Jeudi</span><span>10h–19h</span></div>
+        <div class="hours-row" data-day="5"><span>Vendredi</span><span>10h–19h</span></div>
+        <div class="hours-row" data-day="6"><span>Samedi</span><span>10h–19h</span></div>
+        <div class="hours-row" data-day="0"><span>Dimanche</span><span>Fermé</span></div>
+        <p class="hint-note">Horaires susceptibles de varier les jours fériés (ex. 14 juillet) — vérifiez par téléphone en cas de doute.</p>
+      </div>
+
+      <div class="form-card">
+        <h3>Prendre rendez-vous</h3>
+        <p class="hint">Choisissez une date, puis un créneau disponible.</p>
+
+        <label class="field-label">Date souhaitée</label>
+        <input type="date" id="dateInput">
+
+        <label class="field-label">Créneaux disponibles</label>
+        <div id="slotsWrap"><span class="slots-msg">Choisissez une date pour voir les créneaux.</span></div>
+
+        <div id="detailsFields" style="display:none;">
+          <label class="field-label">Nom</label>
+          <input type="text" id="nameInput" placeholder="Votre nom">
+          <label class="field-label">Téléphone</label>
+          <input type="tel" id="phoneInput" placeholder="Votre numéro">
+          <label class="field-label">Prestation souhaitée (optionnel)</label>
+          <input type="text" id="serviceInput" placeholder="Ex : coupe, dégradé, barbe...">
+          <button class="btn-full" id="confirmBtn">Confirmer la réservation</button>
+          <div class="confirm-msg" id="confirmMsg"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="avis" id="avis">
+  <div class="container reveal">
+    <a class="avis-badge" href="https://www.google.com/search?q=H+Hair%27Cut+Le+Havre+avis" target="_blank" rel="noopener">
+      <span class="num">3,9</span>
+      <span class="stars">★★★★</span>
+      <span class="count">22 avis Google</span>
+    </a>
+  </div>
+</section>
+
+<section class="acces" id="acces">
+  <div class="container">
+    <div class="acces-grid reveal">
+      <div class="acces-info">
+        <div class="eyebrow">Accès</div>
+        <h3>H Hair'Cut</h3>
+        <p>99 Rue Gustave Brindeau<br>76600 Le Havre</p>
+        <p>07 82 46 58 55</p>
+        <p>Barbershop — coupes, dégradés, barbes. Sans rendez-vous selon disponibilité, ou réservation en ligne.</p>
+      </div>
+      <div class="acces-map">
+        <iframe loading="lazy" src="https://www.google.com/maps?q=99+Rue+Gustave+Brindeau,+76600+Le+Havre&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="fname">H HAIR'CUT</div>
+    <p>99 Rue Gustave Brindeau, 76600 Le Havre · 07 82 46 58 55</p>
+    <p>3,9/5 · 22 avis Google</p>
+    <div class="legal-links">
+      <a href="legal.html">Mentions légales</a> · <a href="legal.html#confidentialite">Politique de confidentialité</a>
+    </div>
+  </div>
+</footer>
+
+</main>
+
+<div class="mobile-tabbar">
+  <a href="#savoir-faire">Le geste</a>
+  <a href="#prestations">Tarifs</a>
+  <a href="#reserver" class="cta">Réserver</a>
+  <a href="#avis">Avis</a>
+  <a href="#acces">Accès</a>
+</div>
+
+<div id="cookieBanner" style="display:none;">
+  <p>Ce site utilise un outil de mesure d'audience anonyme pour améliorer votre expérience. Vous pouvez accepter ou refuser.</p>
+  <div class="actions">
+    <button id="cookieDecline">Refuser</button>
+    <button class="accept" id="cookieAccept">Accepter</button>
+  </div>
+</div>
+
+<!-- Formulaire caché Netlify Forms pour notification email des réservations -->
+<form name="reservation" netlify netlify-honeypot="bot-field" hidden>
+  <input type="text" name="nom" />
+  <input type="text" name="telephone" />
+  <input type="text" name="date" />
+  <input type="text" name="creneau" />
+  <input type="text" name="prestation" />
+</form>
+
+<script>
+  // ---- Statut ouvert/fermé en temps réel ----
+  // Horaires sourcés depuis la fiche Google Business + le système de réservation du salon (14/07)
+  const HOURS = {
+    0: null, // dimanche — fermé
+    1: [[10,19]],
+    2: [[10,19]],
+    3: [[10,19]],
+    4: [[10,19]],
+    5: [[10,19]],
+    6: [[10,19]],
+  };
+  const DAY_NAMES = ["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
+
+  function updateStatus(){
+    const now = new Date();
+    const day = now.getDay();
+    const mins = now.getHours()*60 + now.getMinutes();
+    const ranges = HOURS[day];
+    let open = false, closeH = null;
+    if (ranges){
+      for (const [oh, ch] of ranges){
+        if (mins >= oh*60 && mins < ch*60){ open = true; closeH = ch; break; }
+      }
+    }
+    const targets = [
+      { dot: document.getElementById('statusDot'), text: document.getElementById('statusText') },
+      { dot: document.getElementById('statusDotM'), text: document.getElementById('statusTextM') },
+    ];
+
+    let label;
+    if (open){
+      label = `Ouvert · Ferme à ${closeH}h`;
+    } else {
+      let nextDay = day, tries = 0, openLabel = "";
+      while (tries < 8){
+        const r = HOURS[nextDay % 7];
+        if (r){
+          const openH = r[0][0];
+          if (nextDay === day && mins < r[0][0]*60){
+            openLabel = `Ouvre aujourd'hui à ${openH}h`;
+            break;
+          } else if (nextDay !== day){
+            openLabel = tries === 1 ? `Ouvre demain à ${openH}h` : `Ouvre ${DAY_NAMES[nextDay % 7]} à ${openH}h`;
+            break;
+          }
+        }
+        nextDay++; tries++;
+      }
+      label = "Fermé · " + openLabel;
+    }
+
+    targets.forEach(t => {
+      if (!t.dot || !t.text) return;
+      t.dot.classList.toggle('open', open);
+      t.text.textContent = label;
+    });
+
+    document.querySelectorAll('.hours-row').forEach(row=>{
+      row.classList.toggle('today', parseInt(row.dataset.day) === day);
+    });
+  }
+  updateStatus();
+  setInterval(updateStatus, 60000);
+
+  // ---- Spotlight cursor sur le collage hero ----
+  const heroRight = document.getElementById('heroRight');
+  if (heroRight){
+    heroRight.addEventListener('mousemove', (e) => {
+      const r = heroRight.getBoundingClientRect();
+      const x = ((e.clientX - r.left) / r.width) * 100;
+      const y = ((e.clientY - r.top) / r.height) * 100;
+      heroRight.style.setProperty('--mx', x + '%');
+      heroRight.style.setProperty('--my', y + '%');
+    });
+  }
+
+  // ---- Scroll reveal ----
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting){
+        entry.target.classList.add('visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  // ---- Cookie banner ----
+  const GA_MEASUREMENT_ID = ""; // à renseigner si un compte GA4 est fourni par le salon
+  function loadAnalytics(){
+    if (!GA_MEASUREMENT_ID) return;
+    const s = document.createElement('script');
+    s.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
+    s.async = true;
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){ dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', GA_MEASUREMENT_ID);
+  }
+  const consent = localStorage.getItem('cookie_consent_hhaircut');
+  if (!consent){
+    document.getElementById('cookieBanner').style.display = 'block';
+  } else if (consent === 'accepted'){
+    loadAnalytics();
+  }
+  document.getElementById('cookieAccept').addEventListener('click', ()=>{
+    localStorage.setItem('cookie_consent_hhaircut','accepted');
+    document.getElementById('cookieBanner').style.display = 'none';
+    loadAnalytics();
+  });
+  document.getElementById('cookieDecline').addEventListener('click', ()=>{
+    localStorage.setItem('cookie_consent_hhaircut','declined');
+    document.getElementById('cookieBanner').style.display = 'none';
+  });
+
+  // ---- Réservation en direct ----
+  const dateInput = document.getElementById('dateInput');
+  const slotsWrap = document.getElementById('slotsWrap');
+  const detailsFields = document.getElementById('detailsFields');
+  const confirmBtn = document.getElementById('confirmBtn');
+  const confirmMsg = document.getElementById('confirmMsg');
+  let selectedSlot = null;
+  let currentDate = null;
+
+  const todayStr = new Date().toISOString().split('T')[0];
+  dateInput.min = todayStr;
+
+  dateInput.addEventListener('change', () => loadSlots(dateInput.value));
+
+  async function loadSlots(dateStr){
+    selectedSlot = null;
+    currentDate = dateStr;
+    detailsFields.style.display = 'none';
+    confirmMsg.textContent = '';
+    if (!dateStr){ return; }
+    slotsWrap.innerHTML = '<span class="slots-msg">Chargement des créneaux...</span>';
+    try {
+      const res = await fetch(`/.netlify/functions/slots?date=${dateStr}`);
+      const data = await res.json();
+      if (!res.ok || data.error){
+        slotsWrap.innerHTML = `<span class="slots-msg">Une erreur est survenue — réessayez ou appelez le salon.</span>`;
+        return;
+      }
+      if (!data.open){
+        slotsWrap.innerHTML = '<span class="slots-msg">Le salon est fermé ce jour-là — choisissez une autre date.</span>';
+        return;
+      }
+      if (!data.slots.length){
+        slotsWrap.innerHTML = '<span class="slots-msg">Plus aucun créneau disponible ce jour-là.</span>';
+        return;
+      }
+      slotsWrap.innerHTML = '';
+      data.slots.forEach(s => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'slot-btn' + (s.taken ? ' taken' : '');
+        btn.textContent = s.time;
+        if (s.taken){
+          btn.disabled = true;
+        } else {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('.slot-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            selectedSlot = s.time;
+            detailsFields.style.display = 'block';
+          });
+        }
+        slotsWrap.appendChild(btn);
+      });
+    } catch (err){
+      slotsWrap.innerHTML = '<span class="slots-msg">Impossible de charger les créneaux — réessayez plus tard.</span>';
+    }
+  }
+
+  confirmBtn.addEventListener('click', async () => {
+    const name = document.getElementById('nameInput').value.trim();
+    const phone = document.getElementById('phoneInput').value.trim();
+    const service = document.getElementById('serviceInput').value.trim();
+    confirmMsg.textContent = '';
+    confirmMsg.className = 'confirm-msg';
+
+    if (!selectedSlot || !currentDate){
+      confirmMsg.textContent = 'Choisissez un créneau.';
+      confirmMsg.classList.add('err');
+      return;
+    }
+    if (!name || !phone){
+      confirmMsg.textContent = 'Merci de renseigner votre nom et votre téléphone.';
+      confirmMsg.classList.add('err');
+      return;
+    }
+
+    confirmBtn.disabled = true;
+    confirmBtn.textContent = 'Envoi en cours...';
+
+    try {
+      const res = await fetch('/.netlify/functions/slots', {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({ date: currentDate, time: selectedSlot, name, phone, service })
+      });
+      const data = await res.json();
+      if (data.ok){
+        confirmMsg.textContent = `Rendez-vous confirmé le ${currentDate} à ${selectedSlot}. Le salon vous contactera si besoin.`;
+        confirmMsg.classList.add('ok');
+        confirmBtn.textContent = 'Réservé ✓';
+
+        const formData = new URLSearchParams();
+        formData.append('form-name', 'reservation');
+        formData.append('nom', name);
+        formData.append('telephone', phone);
+        formData.append('date', currentDate);
+        formData.append('creneau', selectedSlot);
+        formData.append('prestation', service);
+        fetch('/', { method: 'POST', headers: {'Content-Type':'application/x-www-form-urlencoded'}, body: formData.toString() }).catch(()=>{});
+
+        loadSlots(currentDate);
+      } else {
+        confirmMsg.textContent = data.reason === 'déjà réservé'
+          ? 'Ce créneau vient d\'être pris — choisissez-en un autre.'
+          : 'Une erreur est survenue — réessayez.';
+        confirmMsg.classList.add('err');
+        confirmBtn.disabled = false;
+        confirmBtn.textContent = 'Confirmer la réservation';
+        if (data.reason === 'déjà réservé') loadSlots(currentDate);
+      }
+    } catch (err){
+      confirmMsg.textContent = 'Impossible d\'envoyer la réservation — réessayez plus tard.';
+      confirmMsg.classList.add('err');
+      confirmBtn.disabled = false;
+      confirmBtn.textContent = 'Confirmer la réservation';
+    }
+  });
+</script>
+</body>
+</html>
